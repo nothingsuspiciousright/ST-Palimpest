@@ -228,7 +228,8 @@ function refreshMicroUI() {
     $('#palimpest_micro_edit, #palimpest_micro_delete, #palimpest_micro_test').prop('disabled', modernBusy || !p);
     $('#palimpest_micro_test').prop('disabled', modernBusy || !keyAvailable);
     $('#palimpest_micro_add, #palimpest_micro_save, #palimpest_micro_cancel, #palimpest_micro_name, #palimpest_micro_url, #palimpest_micro_model, #palimpest_micro_key, #palimpest_micro_remember, #palimpest_micro_max').prop('disabled', modernBusy);
-    if (p) $('#palimpest_profile_hint').text(`${p.model} · independent API · ${keyAvailable ? 'key available' : 'key required'} · isolated context`);
+    if(extension_settings.palimpest.summaryMode==='prepared') $('#palimpest_profile_hint').text('Saved Prompt Itemization as reference; selected summary API receives a new isolated request.');
+    else if (p) $('#palimpest_profile_hint').text(`${p.model} · independent API · ${keyAvailable ? 'key available' : 'key required'} · isolated context`);
     else $('#palimpest_profile_hint').text('ST profiles use independent requests without the RP preset.');
 }
 function openMicroEditor(p = null) {
