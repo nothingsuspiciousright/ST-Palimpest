@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {preparedSource} from '../prepared-context.mjs';
+const chat=[{is_user:true,mes:'hi'},{mes:'answer'},{is_user:true,mes:'next'}];
+const p=preparedSource([{mesId:1,rawPrompt:[{role:'system',content:'chapter'},{role:'user',content:[{type:'text',text:'question'},{type:'image_url',image_url:{url:'private'}}]}]}],chat);
+assert.equal(p.index,1);
+assert.match(p.text,/chapter/);
+assert.match(p.text,/question/);
+assert.doesNotMatch(p.text,/private/);
+assert.equal(p.omitted,1);
+assert.equal(preparedSource([{mesId:1,rawPrompt:'text'}],chat).text,'text');
+assert.throws(()=>preparedSource([{mesId:0,rawPrompt:'stale'}],chat));
+assert.throws(()=>preparedSource([{mesId:1,rawPrompt:'one'},{mesId:1,rawPrompt:'two'}],chat));
+console.log('Prepared Context checks passed.');
