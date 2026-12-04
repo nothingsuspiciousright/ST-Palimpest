@@ -105,7 +105,7 @@
                     </div>
                 </div>
                 <div id="palimpestSettingsBlock" style="display:none;">
-                    <div class="memory-modern-caption">All modes use isolated context. Native profiles require Chat Completion. No RP preset or unrelated extension injections.</div><label for="palimpest_native_max">ST profile max output tokens</label><input id="palimpest_native_max" type="number" min="1" max="1000000" class="text_pole" value="25000">
+                    <div class="memory-modern-caption">All modes use isolated context. Native profiles require Chat Completion. No RP preset or unrelated extension injections.</div><label for="palimpest_summary_context">Summary context limit (tokens, independent of RP)</label><input id="palimpest_summary_context" type="number" min="4096" max="2000000" step="1" class="text_pole" value="100000"><small class="memory-modern-caption">Uses complete recaps and user turns; original text only if no valid recap. A local estimate and 10% reserve bound each request. If some messages remain, review and Apply the batch, then Summarize now again. No automatic requests.</small><label for="palimpest_native_max">ST profile max output tokens</label><input id="palimpest_native_max" type="number" min="1" max="1000000" class="text_pole" value="25000">
                     <div>
                         <label for="palimpest_prompt" class="title_restorable">
                             <span data-i18n="Summary Prompt">Summary Prompt</span>
